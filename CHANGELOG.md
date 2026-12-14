@@ -5,6 +5,12 @@ The plugins are unversioned: their version is the commit SHA, and every commit o
 Nothing is staged for a release, so there is no "unreleased" section - every entry below is already live.
 Entries are append-only: once one lands it is never edited or deleted, and a change that supersedes an earlier one is added as a new entry, so the log keeps showing what consumers already ran.
 
+## Add the `delete-comment` skill
+
+`workflows` gains `/workflows:delete-comment`, distilled from the copies in cssh-rs, gerrit-pr and git-foo.
+It works a repo's comment ratchet down: it sorts each comment the baseline still allows into tautology, stale, excuse or decision record, moves what an excuse or a decision record holds into an issue or an ADR, deletes the comments and lowers the baseline.
+A repo describes its ratchet in a `Comments` section of `AGENTS.md`/`CLAUDE.md`; without a ratchet the skill stops.
+
 ## Add the `rust-analyzer-lsp` plugin
 
 A second plugin, `rust-analyzer-lsp`, runs `rust-analyzer` for `.rs` files with `checkOnSave: false` and `cargo.targetDir: true`, so the server never runs `cargo check` after an agent's edit and never holds the build lock the agent's own cargo commands need.

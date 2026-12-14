@@ -9,10 +9,10 @@
     {
       "name": "workflows",
       "source": "./plugins/workflows",
-      "description": "commit, github-pr and scrutinize skills. Generic by default; each repo specializes them through an AGENTS.md/CLAUDE.md conventions contract.",
+      "description": "commit, delete-comment, github-pr and scrutinize skills. Generic by default; each repo specializes them through an AGENTS.md/CLAUDE.md conventions contract.",
       "license": "MIT",
       "category": "workflow",
-      "keywords": ["commit", "pull-request", "code-review", "self-review"]
+      "keywords": ["commit", "pull-request", "code-review", "self-review", "comments"]
     },
     {
       "name": "rust-analyzer-lsp",

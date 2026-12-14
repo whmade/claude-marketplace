@@ -5,11 +5,12 @@ Add it once per repo; the plugins then stay in sync instead of being copy-pasted
 
 It ships two plugins.
 
-**`workflows`** bundles three skills:
+**`workflows`** bundles four skills:
 
 | Skill | What it does |
 |-------|--------------|
 | `/workflows:commit` | Write a commit message in the repo's conventions, with the mandatory `Co-authored-by` trailer. |
+| `/workflows:delete-comment` | Work a comment ratchet down: delete the comments the baseline still allows, and move what they hold to issues and ADRs. |
 | `/workflows:github-pr` | Create or update a PR, and reply to and resolve every comment on it. |
 | `/workflows:scrutinize` | Self-review a PR, commit, range, or working changes, then publish. |
 
@@ -92,6 +93,7 @@ The marketplace defines the sections; each repo provides the concrete variant.
 - `## Testing` - the test command and any changed-line coverage gate.
 - `## Commit conventions` - scope prefixes, issue/PR reference style (e.g. `GitHub: #<number>`), punctuation rules.
 - `## Pull requests` - PR requirements (extra `gh pr create` flags, required labels, a changelog/news-fragment file).
+- `Comments`, at any heading level - for `delete-comment`: how to list the comments the baseline allows, the commands that lower the baseline and check it, whether a decision record stays in place or moves to an ADR, what to leave alone, any replacement for a kind of comment, and the default batch.
 
 Example (`AGENTS.md` in a Rust repo):
 
@@ -107,6 +109,10 @@ Scopes: `client:`, `daemon:`, `control mode:`. References: `GitHub: #<n>`. ASCII
 
 ## Pull requests
 Add `--label no-news-fragment-needed` for changes with no user-facing effect.
+
+## Comments
+Banned; `cargo xtask check-comments` enforces it. `--list` lists the ones its baseline allows; `--update-baseline` lowers the baseline after deleting.
+A decision record goes into an ADR in `docs/adr/`.
 ```
 
 ## Repository layout
@@ -117,6 +123,7 @@ plugins/workflows/
   .claude-plugin/plugin.json        # plugin manifest (name: workflows, unversioned)
   skills/
     commit/SKILL.md
+    delete-comment/SKILL.md
     github-pr/SKILL.md
     scrutinize/SKILL.md
 plugins/rust-analyzer-lsp/
