@@ -1,0 +1,16 @@
+order = ["security", "feature", "bugfix", "deprecation", "removal"]
+
+[context]
+name = "claude-marketplace"
+version = "unreleased"
+url = "https://github.com/whmade/claude-marketplace"
+
+[paths]
+directory = "news"
+
+[types]
+security = "Security"
+feature = "Features"
+bugfix = "Bug Fixes"
+deprecation = "Deprecations"
+removal = "Removals"
